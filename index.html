@@ -109,103 +109,97 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px}
 </main>
 <footer>Games belong to their respective creators. Ratings are stored locally in your browser.</footer>
 
+<script src="games.js"></script>
 <script>
-// Games: {t: title, u: embed URL, c: category, e: emoji, h: hue, thumb?: image url, r?: githubOwner/repo}
-const BASE=[
-{t:"2048",u:"https://gabrielecirulli.github.io/2048/",c:"Puzzle",e:"🔢",h:30,r:"gabrielecirulli/2048"},
- {t:"Hextris",u:"https://hextris.github.io/hextris/",c:"Puzzle",e:"⬡",h:280,r:"Hextris/hextris"},
- {t:"Cookie Clicker",u:"https://orteil.dashnet.org/cookieclicker/",c:"Idle",e:"🍪",h:25},
- {t:"HexGL",u:"https://hexgl.bkcore.com/play/",c:"Racing",e:"🏎️",h:320,r:"BKcore/HexGL"},
- {t:"Clumsy Bird",u:"https://ellisonleao.github.io/clumsy-bird/",c:"Arcade",e:"🐦",h:190,r:"ellisonleao/clumsy-bird"}
-];
-let GAMES=[...BASE];
-try{GAMES.push(...JSON.parse(localStorage.getItem("custom")||"[]"))}catch(e){}
-const $=s=>document.querySelector(s);
-const secs={games:$("#games"),player:$("#player"),proxy:$("#proxy")};
-let currentGame=null;
+let GAMES = [...BASE];
+try { GAMES.push(...JSON.parse(localStorage.getItem("custom") || "[]")); } catch(e) {}
+const $ = s => document.querySelector(s);
+const secs = { games: $("#games"), player: $("#player"), proxy: $("#proxy") };
+let currentGame = null;
 
-function show(n){
-  for(const k in secs)secs[k].classList.toggle("hide",k!==n);
-  $("#t-games").classList.toggle("on",n!=="proxy");
-  $("#t-proxy").classList.toggle("on",n==="proxy");
-  if(n!=="player"){$("#pframe").src="about:blank";currentGame=null}
+function show(n) {
+  for (const k in secs) secs[k].classList.toggle("hide", k !== n);
+  $("#t-games").classList.toggle("on", n !== "proxy");
+  $("#t-proxy").classList.toggle("on", n === "proxy");
+  if (n !== "player") { $("#pframe").src = "about:blank"; currentGame = null; }
 }
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
-let cat="All";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cat = "All";
 
-function getRatings(key){
-  try{return JSON.parse(localStorage.getItem("ratings")||"{}")[key]||{up:0,down:0,mine:null}}catch(e){return {up:0,down:0,mine:null}}
+function getRatings(key) {
+  try { return JSON.parse(localStorage.getItem("ratings") || "{}")[key] || {up:0,down:0,mine:null}; }
+  catch(e) { return {up:0,down:0,mine:null}; }
 }
-function setRating(key,vote){
+function setRating(key, vote) {
   let all;
-  try{all=JSON.parse(localStorage.getItem("ratings")||"{}")}catch(e){all={}}
-  const cur=all[key]||{up:0,down:0,mine:null};
-  if(cur.mine==="up")cur.up=Math.max(0,cur.up-1);
-  if(cur.mine==="down")cur.down=Math.max(0,cur.down-1);
-  if(vote===cur.mine){cur.mine=null}
-  else{
-    cur.mine=vote;
-    if(vote==="up")cur.up++;
-    if(vote==="down")cur.down++;
+  try { all = JSON.parse(localStorage.getItem("ratings") || "{}"); } catch(e) { all = {}; }
+  const cur = all[key] || {up:0,down:0,mine:null};
+  if (cur.mine === "up") cur.up = Math.max(0, cur.up - 1);
+  if (cur.mine === "down") cur.down = Math.max(0, cur.down - 1);
+  if (vote === cur.mine) { cur.mine = null; }
+  else {
+    cur.mine = vote;
+    if (vote === "up") cur.up++;
+    if (vote === "down") cur.down++;
   }
-  all[key]=cur;
-  try{localStorage.setItem("ratings",JSON.stringify(all))}catch(e){}
+  all[key] = cur;
+  try { localStorage.setItem("ratings", JSON.stringify(all)); } catch(e) {}
   return cur;
 }
-function updateRatingUI(key){
-  const r=getRatings(key);
-  $("#up-count").textContent=r.up;
-  $("#down-count").textContent=r.down;
-  $("#thumb-up").classList.toggle("on",r.mine==="up");
-  $("#thumb-down").classList.toggle("on",r.mine==="down");
-  $("#rate-msg").textContent=r.mine?`You ${r.mine==="up"?"liked":"disliked"} this` : "";
+function updateRatingUI(key) {
+  const r = getRatings(key);
+  $("#up-count").textContent = r.up;
+  $("#down-count").textContent = r.down;
+  $("#thumb-up").classList.toggle("on", r.mine === "up");
+  $("#thumb-down").classList.toggle("on", r.mine === "down");
+  $("#rate-msg").textContent = r.mine ? `You ${r.mine === "up" ? "liked" : "disliked"} this` : "";
 }
 
-function render(){
-  const q=$("#q").value.toLowerCase();
-  const cats=["All",...new Set(GAMES.map(g=>g.c))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b));
-  $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("#grid").innerHTML=GAMES.filter(g=>(cat==="All"||g.c===cat)&&g.t.toLowerCase().includes(q)).map(g=>{
-    const i=GAMES.indexOf(g);
+function render() {
+  const q = $("#q").value.toLowerCase();
+  const cats = ["All", ...new Set(GAMES.map(g => g.c))].sort((a,b) => a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b));
+  $("#chips").innerHTML = cats.map(c => `<button class="chip ${c === cat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+  $("#grid").innerHTML = GAMES.filter(g => (cat === "All" || g.c === cat) && g.t.toLowerCase().includes(q)).map(g => {
+    const i = GAMES.indexOf(g);
     const img = g.thumb ? `<img loading="lazy" alt="" src="${esc(g.thumb)}" onerror="this.remove()">` :
                 g.r ? `<img loading="lazy" alt="" src="https://opengraph.githubassets.com/1/${g.r}" onerror="this.remove()">` : "";
     return `<button class="card" data-i="${i}"><div class="thumb" style="background:linear-gradient(135deg,hsl(${g.h} 70% 28%),hsl(${(g.h+50)%360} 70% 14%))">${g.e}${img}</div><div class="info"><b>${esc(g.t)}</b><small>${g.c}</small></div></button>`;
-  }).join("")||'<p class="note">No games found.</p>';
+  }).join("") || '<p class="note">No games found.</p>';
 }
-$("#chips").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}};
-$("#q").oninput=render;
-$("#grid").onclick=e=>{
-  const c=e.target.closest(".card");if(!c)return;
-  const g=GAMES[c.dataset.i];
-  currentGame=g;
-  $("#ptitle").textContent=g.t;
-  $("#pnew").href=g.u;
-  $("#pframe").src=g.u;
+$("#chips").onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
+$("#q").oninput = render;
+$("#grid").onclick = e => {
+  const c = e.target.closest(".card"); if (!c) return;
+  const g = GAMES[c.dataset.i];
+  currentGame = g;
+  $("#ptitle").textContent = g.t;
+  $("#pnew").href = g.u;
+  $("#pframe").src = g.u;
   updateRatingUI(g.u);
   show("player");
-  scrollTo(0,0);
+  scrollTo(0, 0);
 };
-$("#back").onclick=()=>show("games");
-$("#t-games").onclick=()=>show("games");
-$("#t-proxy").onclick=()=>show("proxy");
-function fs(el){try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el)}catch(e){}}
-$("#pfs").onclick=()=>fs($("#pstage"));
-$("#pfs2").onclick=()=>fs($("#xstage"));
-function go(){let u=$("#purl").value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u="https://"+u;$("#purl").value=u;$("#xframe").src=u}
-$("#pgo").onclick=go;
-$("#purl").onkeydown=e=>{if(e.key==="Enter")go()};
-$("#gadd").onclick=()=>{
-  const code=$("#gcode").value.trim(),m=code.match(/src\s*=\s*["']([^"']+)["']/i),u=m?m[1]:code;
-  if(!/^https?:\/\//i.test(u))return alert("Paste an iframe code or a full https:// link");
-  const t=$("#gname").value.trim()||new URL(u).hostname;
-  const g={t,u,c:"Custom",e:"🎮",h:Math.floor(Math.random()*360)};
-  const all=JSON.parse(localStorage.getItem("custom")||"[]");all.push(g);
-  try{localStorage.setItem("custom",JSON.stringify(all))}catch(e){}
-  GAMES.push(g);$("#gname").value=$("#gcode").value="";render();
+$("#back").onclick = () => show("games");
+$("#t-games").onclick = () => show("games");
+$("#t-proxy").onclick = () => show("proxy");
+function fs(el) { try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e) {} }
+$("#pfs").onclick = () => fs($("#pstage"));
+$("#pfs2").onclick = () => fs($("#xstage"));
+function go() { let u = $("#purl").value.trim(); if (!u) return; if (!/^https?:\/\//i.test(u)) u = "https://" + u; $("#purl").value = u; $("#xframe").src = u; }
+$("#pgo").onclick = go;
+$("#purl").onkeydown = e => { if (e.key === "Enter") go(); };
+$("#gadd").onclick = () => {
+  const code = $("#gcode").value.trim(), m = code.match(/src\s*=\s*["']([^"']+)["']/i), u = m ? m[1] : code;
+  if (!/^https?:\/\//i.test(u)) return alert("Paste an iframe code or a full https:// link");
+  const t = $("#gname").value.trim() || new URL(u).hostname;
+  const g = {t, u, c: "Custom", e: "🎮", h: Math.floor(Math.random() * 360)};
+  const all = JSON.parse(localStorage.getItem("custom") || "[]"); all.push(g);
+  try { localStorage.setItem("custom", JSON.stringify(all)); } catch(e) {}
+  GAMES.push(g); $("#gname").value = $("#gcode").value = ""; render();
 };
 
-$("#thumb-up").onclick=()=>{if(!currentGame)return;setRating(currentGame.u,"up");updateRatingUI(currentGame.u)};
-$("#thumb-down").onclick=()=>{if(!currentGame)return;setRating(currentGame.u,"down");updateRatingUI(currentGame.u)};
+$("#thumb-up").onclick = () => { if (!currentGame) return; setRating(currentGame.u, "up"); updateRatingUI(currentGame.u); };
+$("#thumb-down").onclick = () => { if (!currentGame) return; setRating(currentGame.u, "down"); updateRatingUI(currentGame.u); };
 
 render();
 </script>
