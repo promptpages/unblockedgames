@@ -17,7 +17,6 @@ const BASE = [
   {t:"Desert Nomad",u:"https://playkovo.com/embed/desert-nomad",c:"Arcade",e:"🕹️",h:120,thumb:"https://assets.playkovo.com/games/desert-nomad/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
   {t:"Space Garden",u:"https://playkovo.com/embed/space-garden",c:"Simulation",e:"🏭",h:132,thumb:"https://assets.playkovo.com/games/space-garden/thumbnail/acd9138a-7d0b-44d6-90ae-171f713ca8c7.webp"},
   {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",e:"🗺️",h:144,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
-  {t:"HexGL",u:"https://playkovo.com/embed/hexgl",c:"Racing",e:"🏎️",h:156,thumb:"https://assets.playkovo.com/games/hexgl/thumbnail/69eec83d-4509-49b9-b919-3233c9f323c6.webp"},
   {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",e:"🔫",h:168,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
   {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",e:"⚔️",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
   {t:"Tower Building",u:"https://playkovo.com/embed/tower-building",c:"Arcade",e:"🕹️",h:192,thumb:"https://assets.playkovo.com/games/tower-building/thumbnail/2495858e-9787-4291-8fd2-b5fa9ce9b3d7.webp"},
