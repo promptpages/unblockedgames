@@ -13,5 +13,21 @@ const BASE = [
   {t:"Maze Escape 1995",u:"https://playkovo.com/embed/maze-escape-1995",c:"Puzzle",e:"🧩",h:72,thumb:"https://assets.playkovo.com/games/maze-escape-1995/thumbnail/98838db5-cc32-4960-92e9-243bf2e7ed57.webp"},
   {t:"Yummy Empire",u:"https://playkovo.com/embed/yummy-empire",c:"Idle",e:"💰",h:84,thumb:"https://assets.playkovo.com/games/yummy-empire/thumbnail/7bc3f698-db2f-4ea3-a4fb-eb341beab769.webp"},
   {t:"CraftStrike.io",u:"https://playkovo.com/embed/craftstrike-io",c:"Shooting",e:"🔫",h:96,thumb:"https://assets.playkovo.com/games/craftstrike-io/thumbnail/361411a9-2b4e-4508-b55c-8db3c9f68aed.webp"},
-  {t:"Coin Clicker: Tap, Hire and Collect",u:"https://playkovo.com/embed/coin-clicker-tap-hire-and-collect",c:"Idle",e:"💰",h:108,thumb:"https://assets.playkovo.com/games/coin-clicker-tap-hire-and-collect/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"}
+  {t:"Coin Clicker: Tap, Hire and Collect",u:"https://playkovo.com/embed/coin-clicker-tap-hire-and-collect",c:"Idle",e:"💰",h:108,thumb:"https://assets.playkovo.com/games/coin-clicker-tap-hire-and-collect/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
+  {t:"Desert Nomad",u:"https://playkovo.com/embed/desert-nomad",c:"Arcade",e:"🕹️",h:120,thumb:"https://assets.playkovo.com/games/desert-nomad/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
+  {t:"Space Garden",u:"https://playkovo.com/embed/space-garden",c:"Simulation",e:"🏭",h:132,thumb:"https://assets.playkovo.com/games/space-garden/thumbnail/acd9138a-7d0b-44d6-90ae-171f713ca8c7.webp"},
+  {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",e:"🗺️",h:144,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
+  {t:"HexGL",u:"https://playkovo.com/embed/hexgl",c:"Racing",e:"🏎️",h:156,thumb:"https://assets.playkovo.com/games/hexgl/thumbnail/69eec83d-4509-49b9-b919-3233c9f323c6.webp"},
+  {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",e:"🔫",h:168,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
+  {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",e:"⚔️",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
+  {t:"Tower Building",u:"https://playkovo.com/embed/tower-building",c:"Arcade",e:"🕹️",h:192,thumb:"https://assets.playkovo.com/games/tower-building/thumbnail/2495858e-9787-4291-8fd2-b5fa9ce9b3d7.webp"},
+  {t:"Midnight Paws",u:"https://playkovo.com/embed/midnight-paws",c:"Adventure",e:"🗺️",h:204,thumb:"https://assets.playkovo.com/games/midnight-paws/thumbnail/e22766bc-ccff-4afe-9dc1-ecd1eed335b4.webp"},
+  {t:"Dye Hard",u:"https://playkovo.com/embed/dye-hard",c:"Action",e:"⚔️",h:216,thumb:"https://assets.playkovo.com/games/dye-hard/thumbnail/ddbcd24f-355c-46aa-9c1a-16b235c91805.webp"},
+  {t:"Rainbow Run",u:"https://playkovo.com/embed/rainbow-run",c:"Arcade",e:"🕹️",h:228,thumb:"https://assets.playkovo.com/games/rainbow-run/thumbnail/53739d3a-7dda-4922-b0e2-8c33a27f3bd6.webp"},
+  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",e:"🌐",h:240,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"},
+  {t:"13 Seconds",u:"https://playkovo.com/embed/13-seconds",c:"Puzzle",e:"🧩",h:252,thumb:"https://assets.playkovo.com/games/13-seconds/thumbnail/cd54c712-4421-4b0d-85d5-493c81fc9767.webp"},
+  {t:"Underrun",u:"https://playkovo.com/embed/underrun",c:"Shooting",e:"🔫",h:264,thumb:"https://assets.playkovo.com/games/underrun/thumbnail/a2d1ff4b-b9ed-4de9-999f-3e0b2e776490.webp"},
+  {t:"Cozy Bakehouse",u:"https://playkovo.com/embed/cozy-bakehouse",c:"Puzzle",e:"🧩",h:276,thumb:"https://assets.playkovo.com/games/cozy-bakehouse/thumbnail/fb939b56-531d-4141-be61-e9f38b48ceaa.webp"},
+  {t:"Penalty Strike 3D",u:"https://playkovo.com/embed/penalty-strike-3d",c:"Sports",e:"⚽",h:288,thumb:"https://assets.playkovo.com/games/penalty-strike-3d/thumbnail/7d8c137d-8cb5-4816-91ed-4718e045e193.webp"},
+  {t:"Merge Arena",u:"https://playkovo.com/embed/merge-arena",c:"Action",e:"⚔️",h:300,thumb:"https://assets.playkovo.com/games/merge-arena/thumbnail/204b29d6-153b-453e-94b7-5323562714d8.webp"}
 ];
