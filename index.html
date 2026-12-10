@@ -49,7 +49,8 @@ input:focus{border-color:var(--accent)}
 .note{color:var(--muted);font-size:13px;margin-top:12px}
 .hide{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;border-top:1px solid var(--border)}
-@media(max-width:640px){header{padding:12px 16px;gap:12px}main{padding:20px 16px 40px}.discord-btn{padding:6px 10px;font-size:12px}}
+.proxy-notice{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:20px;font-size:17px;font-weight:600;line-height:1.45;color:var(--text);text-align:center}
+@media(max-width:640px){header{padding:12px 16px;gap:12px}main{padding:20px 16px 40px}.discord-btn{padding:6px 10px;font-size:12px}.proxy-notice{font-size:15px;padding:14px 16px}}
 </style>
 </head>
 <body>
@@ -74,6 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 16px;bor
   </section>
   <section id="proxy" class="hide">
     <div class="hero"><h1>Proxy</h1><p>Load a site inside the page.</p></div>
+    <div class="proxy-notice">If this proxy is slow or does not work, change the URL to an unblocked proxy. Lists are coming out soon on this site.</div>
     <div class="tools"><input type="url" id="purl" value="https://iphotoshop.org/" placeholder="https://..."><button class="btn primary" id="pgo">Go</button><button class="btn" id="pfs2">Fullscreen</button></div>
     <div class="stage" id="xstage"><iframe id="xframe" src="https://iphotoshop.org/" allow="fullscreen" allowfullscreen></iframe></div>
     <p class="note">Some sites block being embedded.</p>
