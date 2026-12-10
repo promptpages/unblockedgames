@@ -15,7 +15,6 @@
     --muted: #8b929e;
     --accent: #3b82f6;
     --accent-hover: #2563eb;
-    --green: #22c55e;
     --radius: 12px;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -26,24 +25,12 @@
     line-height: 1.45;
   }
   body { min-height: 100vh; }
-  .online-bar {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
-    font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
-    position: sticky; top: 0; z-index: 30;
-  }
-  .online-bar:hover { background: var(--surface2); }
-  .online-bar .dot {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
-    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
-  }
-  .online-bar .num { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
   header {
-    position: sticky; top: 41px; z-index: 20; display: flex; align-items: center; gap: 24px;
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 24px;
     padding: 14px 28px; background: rgba(15,17,21,0.92); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.03em; }
   .logo span { color: var(--accent); }
   nav { display: flex; gap: 4px; }
   nav button {
@@ -55,7 +42,6 @@
   .discord-btn {
     margin-left: auto; background: #5865F2; color: #fff !important; border: none;
     padding: 7px 14px; border-radius: 8px; font: 600 13px inherit; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s;
   }
   .discord-btn:hover { background: #4752c4; }
   main { max-width: 1140px; margin: 0 auto; padding: 32px 24px 60px; }
@@ -81,10 +67,7 @@
     transition: border-color 0.15s, transform 0.15s;
   }
   .card:hover { border-color: #3f4654; transform: translateY(-2px); }
-  .thumb {
-    height: 112px; display: grid; place-items: center; font-size: 40px;
-    position: relative; overflow: hidden; background: #14171e;
-  }
+  .thumb { height: 112px; position: relative; overflow: hidden; background: #14171e; }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .info { padding: 11px 13px 13px; }
   .info b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
@@ -110,27 +93,18 @@
   @media (max-width: 640px) {
     header { padding: 12px 16px; gap: 12px; }
     main { padding: 20px 16px 40px; }
-    .online-bar { font-size: 13px; }
     .discord-btn { padding: 6px 10px; font-size: 12px; }
   }
 </style>
 </head>
 <body>
-<a href="stats.html" class="online-bar">
-  <span class="dot"></span>
-  <span><span class="num" id="online-count">—</span> online</span>
-</a>
-
 <header>
   <div class="logo">Chungis <span>Gaming</span></div>
   <nav>
     <button id="t-games" class="on">Games</button>
     <button id="t-proxy">Proxy</button>
   </nav>
-  <a class="discord-btn" href="https://discord.gg/ZDT9vbg9t" target="_blank" rel="noopener">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-    Join Discord
-  </a>
+  <a class="discord-btn" href="https://discord.gg/ZDT9vbg9t" target="_blank" rel="noopener">Join Discord</a>
 </header>
 
 <main>
@@ -180,42 +154,52 @@
 
 <script>
 const BASE = [
-  {t:"2048",u:"https://gabrielecirulli.github.io/2048/",c:"Puzzle",e:"🔢",h:30},
-  {t:"Hextris",u:"https://hextris.github.io/hextris/",c:"Puzzle",e:"⬡",h:280},
-  {t:"Cookie Clicker",u:"https://orteil.dashnet.org/cookieclicker/",c:"Idle",e:"🍪",h:25},
-  {t:"HexGL",u:"https://hexgl.bkcore.com/play/",c:"Racing",e:"🏎️",h:320},
-  {t:"Clumsy Bird",u:"https://ellisonleao.github.io/clumsy-bird/",c:"Arcade",e:"🐦",h:190},
-  {t:"Sky Parkour 3D",u:"https://playkovo.com/embed/sky-parkour-3d",c:"Adventure",e:"🗺️",h:10,thumb:"https://assets.playkovo.com/games/sky-parkour-3d/thumbnail/7dde6bec-1413-47ca-8c8b-d5757981d71a.webp"},
-  {t:"Kingdom Realms: Tower Defense",u:"https://playkovo.com/embed/kingdom-realms-tower-defense",c:"Strategy",e:"🏰",h:20,thumb:"https://assets.playkovo.com/games/kingdom-realms-tower-defense/thumbnail/b80b4063-cbc6-4729-a768-a9b09edc3079.webp"},
-  {t:"Arrow Lines",u:"https://playkovo.com/embed/arrow-lines",c:"Puzzle",e:"🧩",h:30,thumb:"https://assets.playkovo.com/games/arrow-lines/thumbnail/472f6798-2410-4141-92cf-d9b33a2b7125.webp"},
-  {t:"Voxel Car Clicker",u:"https://playkovo.com/embed/voxel-car-clicker",c:"Idle",e:"💰",h:40,thumb:"https://assets.playkovo.com/games/voxel-car-clicker/thumbnail/1da3cb9f-836e-4b7d-a992-802eeff028bf.webp"},
-  {t:"Cake Clicker",u:"https://playkovo.com/embed/cake-clicker",c:"Idle",e:"💰",h:50,thumb:"https://assets.playkovo.com/games/cake-clicker/thumbnail/303e7fa7-a336-4011-8af5-32fc85cdddb2.webp"},
-  {t:"Plane Clicker",u:"https://playkovo.com/embed/plane-clicker",c:"Idle",e:"💰",h:60,thumb:"https://assets.playkovo.com/games/plane-clicker/thumbnail/adfc18d6-02b0-4718-847c-17cdfc3a6c46.webp"},
-  {t:"Maze Escape 1995",u:"https://playkovo.com/embed/maze-escape-1995",c:"Puzzle",e:"🧩",h:70,thumb:"https://assets.playkovo.com/games/maze-escape-1995/thumbnail/98838db5-cc32-4960-92e9-243bf2e7ed57.webp"},
-  {t:"Yummy Empire",u:"https://playkovo.com/embed/yummy-empire",c:"Idle",e:"💰",h:80,thumb:"https://assets.playkovo.com/games/yummy-empire/thumbnail/7bc3f698-db2f-4ea3-a4fb-eb341beab769.webp"},
-  {t:"CraftStrike.io",u:"https://playkovo.com/embed/craftstrike-io",c:"Shooting",e:"🔫",h:90,thumb:"https://assets.playkovo.com/games/craftstrike-io/thumbnail/361411a9-2b4e-4508-b55c-8db3c9f68aed.webp"},
-  {t:"Tower Building",u:"https://playkovo.com/embed/tower-building",c:"Arcade",e:"🕹️",h:100,thumb:"https://assets.playkovo.com/games/tower-building/thumbnail/2495858e-9787-4291-8fd2-b5fa9ce9b3d7.webp"},
-  {t:"Rainbow Run",u:"https://playkovo.com/embed/rainbow-run",c:"Arcade",e:"🕹️",h:110,thumb:"https://assets.playkovo.com/games/rainbow-run/thumbnail/53739d3a-7dda-4922-b0e2-8c33a27f3bd6.webp"},
-  {t:"Penalty Strike 3D",u:"https://playkovo.com/embed/penalty-strike-3d",c:"Sports",e:"⚽",h:120,thumb:"https://assets.playkovo.com/games/penalty-strike-3d/thumbnail/7d8c137d-8cb5-4816-91ed-4718e045e193.webp"},
-  {t:"Cozy Bakehouse",u:"https://playkovo.com/embed/cozy-bakehouse",c:"Puzzle",e:"🧩",h:130,thumb:"https://assets.playkovo.com/games/cozy-bakehouse/thumbnail/fb939b56-531d-4141-be61-e9f38b48ceaa.webp"},
-  {t:"13 Seconds",u:"https://playkovo.com/embed/13-seconds",c:"Puzzle",e:"🧩",h:140,thumb:"https://assets.playkovo.com/games/13-seconds/thumbnail/cd54c712-4421-4b0d-85d5-493c81fc9767.webp"},
-  {t:"Underrun",u:"https://playkovo.com/embed/underrun",c:"Shooting",e:"🔫",h:150,thumb:"https://assets.playkovo.com/games/underrun/thumbnail/a2d1ff4b-b9ed-4de9-999f-3e0b2e776490.webp"},
-  {t:"Dye Hard",u:"https://playkovo.com/embed/dye-hard",c:"Action",e:"⚔️",h:160,thumb:"https://assets.playkovo.com/games/dye-hard/thumbnail/ddbcd24f-355c-46aa-9c1a-16b235c91805.webp"},
-  {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",e:"🗺️",h:170,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
-  {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",e:"⚔️",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
-  {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",e:"🔫",h:190,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
-  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",e:"🌐",h:200,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"},
-  {t:"Coin Clicker: Tap, Hire and Collect",u:"https://playkovo.com/embed/coin-clicker-tap-hire-and-collect",c:"Idle",e:"💰",h:210,thumb:"https://assets.playkovo.com/games/coin-clicker-tap-hire-and-collect/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
-  {t:"Dogdoku",u:"https://playkovo.com/embed/dogdoku",c:"Puzzle",e:"🧩",h:220,thumb:"https://assets.playkovo.com/games/dogdoku/thumbnail/placeholder.webp"},
-  {t:"Monkeydoku",u:"https://playkovo.com/embed/monkeydoku",c:"Puzzle",e:"🧩",h:230,thumb:"https://assets.playkovo.com/games/monkeydoku/thumbnail/placeholder.webp"},
-  {t:"Ice Cream Clicker",u:"https://playkovo.com/embed/ice-cream-clicker",c:"Idle",e:"💰",h:240,thumb:"https://assets.playkovo.com/games/ice-cream-clicker/thumbnail/placeholder.webp"},
-  {t:"Merge Blocks 3D",u:"https://playkovo.com/embed/merge-blocks-3d",c:"Arcade",e:"🕹️",h:250,thumb:"https://assets.playkovo.com/games/merge-blocks-3d/thumbnail/placeholder.webp"},
-  {t:"Missing Piece 3D",u:"https://playkovo.com/embed/missing-piece-3d",c:"Puzzle",e:"🧩",h:260,thumb:"https://assets.playkovo.com/games/missing-piece-3d/thumbnail/placeholder.webp"},
-  {t:"Iron Crypt 3D",u:"https://playkovo.com/embed/iron-crypt-3d",c:"Adventure",e:"🗺️",h:270,thumb:"https://assets.playkovo.com/games/iron-crypt-3d/thumbnail/placeholder.webp"},
-  {t:"Trains.io",u:"https://playkovo.com/embed/trains-io",c:"Multiplayer",e:"🌐",h:280,thumb:"https://assets.playkovo.com/games/trains-io/thumbnail/placeholder.webp"},
-  {t:"Space Garden",u:"https://playkovo.com/embed/space-garden",c:"Simulation",e:"🏭",h:290,thumb:"https://assets.playkovo.com/games/space-garden/thumbnail/acd9138a-7d0b-44d6-90ae-171f713ca8c7.webp"},
-  {t:"Desert Nomad",u:"https://playkovo.com/embed/desert-nomad",c:"Arcade",e:"🕹️",h:300,thumb:"https://assets.playkovo.com/games/desert-nomad/thumbnail/placeholder.webp"},
-  {t:"Merge Arena",u:"https://playkovo.com/embed/merge-arena",c:"Action",e:"⚔️",h:310,thumb:"https://assets.playkovo.com/games/merge-arena/thumbnail/204b29d6-153b-453e-94b7-5323562714d8.webp"}
+  {t:"2048",u:"https://gabrielecirulli.github.io/2048/",c:"Puzzle",h:30,thumb:""},
+  {t:"Hextris",u:"https://hextris.github.io/hextris/",c:"Puzzle",h:280,thumb:""},
+  {t:"Cookie Clicker",u:"https://orteil.dashnet.org/cookieclicker/",c:"Idle",h:25,thumb:""},
+  {t:"HexGL",u:"https://hexgl.bkcore.com/play/",c:"Racing",h:320,thumb:""},
+  {t:"Clumsy Bird",u:"https://ellisonleao.github.io/clumsy-bird/",c:"Arcade",h:190,thumb:""},
+  {t:"Sky Parkour 3D",u:"https://playkovo.com/embed/sky-parkour-3d",c:"Adventure",h:10,thumb:"https://assets.playkovo.com/games/sky-parkour-3d/thumbnail/7dde6bec-1413-47ca-8c8b-d5757981d71a.webp"},
+  {t:"Kingdom Realms: Tower Defense",u:"https://playkovo.com/embed/kingdom-realms-tower-defense",c:"Strategy",h:20,thumb:"https://assets.playkovo.com/games/kingdom-realms-tower-defense/thumbnail/b80b4063-cbc6-4729-a768-a9b09edc3079.webp"},
+  {t:"Arrow Lines",u:"https://playkovo.com/embed/arrow-lines",c:"Puzzle",h:30,thumb:"https://assets.playkovo.com/games/arrow-lines/thumbnail/472f6798-2410-4141-92cf-d9b33a2b7125.webp"},
+  {t:"Voxel Car Clicker",u:"https://playkovo.com/embed/voxel-car-clicker",c:"Idle",h:40,thumb:"https://assets.playkovo.com/games/voxel-car-clicker/thumbnail/1da3cb9f-836e-4b7d-a992-802eeff028bf.webp"},
+  {t:"Cake Clicker",u:"https://playkovo.com/embed/cake-clicker",c:"Idle",h:50,thumb:"https://assets.playkovo.com/games/cake-clicker/thumbnail/303e7fa7-a336-4011-8af5-32fc85cdddb2.webp"},
+  {t:"Plane Clicker",u:"https://playkovo.com/embed/plane-clicker",c:"Idle",h:60,thumb:"https://assets.playkovo.com/games/plane-clicker/thumbnail/adfc18d6-02b0-4718-847c-17cdfc3a6c46.webp"},
+  {t:"Maze Escape 1995",u:"https://playkovo.com/embed/maze-escape-1995",c:"Puzzle",h:70,thumb:"https://assets.playkovo.com/games/maze-escape-1995/thumbnail/98838db5-cc32-4960-92e9-243bf2e7ed57.webp"},
+  {t:"Yummy Empire",u:"https://playkovo.com/embed/yummy-empire",c:"Idle",h:80,thumb:"https://assets.playkovo.com/games/yummy-empire/thumbnail/7bc3f698-db2f-4ea3-a4fb-eb341beab769.webp"},
+  {t:"CraftStrike.io",u:"https://playkovo.com/embed/craftstrike-io",c:"Shooting",h:90,thumb:"https://assets.playkovo.com/games/craftstrike-io/thumbnail/361411a9-2b4e-4508-b55c-8db3c9f68aed.webp"},
+  {t:"Tower Building",u:"https://playkovo.com/embed/tower-building",c:"Arcade",h:100,thumb:"https://assets.playkovo.com/games/tower-building/thumbnail/2495858e-9787-4291-8fd2-b5fa9ce9b3d7.webp"},
+  {t:"Rainbow Run",u:"https://playkovo.com/embed/rainbow-run",c:"Arcade",h:110,thumb:"https://assets.playkovo.com/games/rainbow-run/thumbnail/53739d3a-7dda-4922-b0e2-8c33a27f3bd6.webp"},
+  {t:"Penalty Strike 3D",u:"https://playkovo.com/embed/penalty-strike-3d",c:"Sports",h:120,thumb:"https://assets.playkovo.com/games/penalty-strike-3d/thumbnail/7d8c137d-8cb5-4816-91ed-4718e045e193.webp"},
+  {t:"Cozy Bakehouse",u:"https://playkovo.com/embed/cozy-bakehouse",c:"Puzzle",h:130,thumb:"https://assets.playkovo.com/games/cozy-bakehouse/thumbnail/fb939b56-531d-4141-be61-e9f38b48ceaa.webp"},
+  {t:"13 Seconds",u:"https://playkovo.com/embed/13-seconds",c:"Puzzle",h:140,thumb:"https://assets.playkovo.com/games/13-seconds/thumbnail/cd54c712-4421-4b0d-85d5-493c81fc9767.webp"},
+  {t:"Underrun",u:"https://playkovo.com/embed/underrun",c:"Shooting",h:150,thumb:"https://assets.playkovo.com/games/underrun/thumbnail/a2d1ff4b-b9ed-4de9-999f-3e0b2e776490.webp"},
+  {t:"Dye Hard",u:"https://playkovo.com/embed/dye-hard",c:"Action",h:160,thumb:"https://assets.playkovo.com/games/dye-hard/thumbnail/ddbcd24f-355c-46aa-9c1a-16b235c91805.webp"},
+  {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",h:170,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
+  {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
+  {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",h:190,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
+  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",h:200,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"},
+  {t:"Coin Clicker: Tap, Hire and Collect",u:"https://playkovo.com/embed/coin-clicker-tap-hire-and-collect",c:"Idle",h:210,thumb:"https://assets.playkovo.com/games/coin-clicker-tap-hire-and-collect/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
+  {t:"Space Garden",u:"https://playkovo.com/embed/space-garden",c:"Simulation",h:220,thumb:"https://assets.playkovo.com/games/space-garden/thumbnail/acd9138a-7d0b-44d6-90ae-171f713ca8c7.webp"},
+  {t:"Merge Arena",u:"https://playkovo.com/embed/merge-arena",c:"Action",h:230,thumb:"https://assets.playkovo.com/games/merge-arena/thumbnail/204b29d6-153b-453e-94b7-5323562714d8.webp"},
+  {t:"Slide Gate",u:"https://playkovo.com/embed/slide-gate",c:"Puzzle",h:240,thumb:""},
+  {t:"SnakeCraft",u:"https://playkovo.com/embed/snakecraft",c:"Arcade",h:250,thumb:""},
+  {t:"Ring Shot",u:"https://playkovo.com/embed/ring-shot",c:"Arcade",h:260,thumb:""},
+  {t:"Crazy Circle",u:"https://playkovo.com/embed/crazy-circle",c:"Arcade",h:270,thumb:""},
+  {t:"Frontline",u:"https://playkovo.com/embed/frontline",c:"Shooting",h:280,thumb:""},
+  {t:"Paintballz.io",u:"https://playkovo.com/embed/paintballz-io",c:"Multiplayer",h:290,thumb:""},
+  {t:"Circle Bird",u:"https://playkovo.com/embed/circle-bird",c:"Arcade",h:300,thumb:""},
+  {t:"Sealed Fates",u:"https://playkovo.com/embed/sealed-fates",c:"Adventure",h:310,thumb:""},
+  {t:"Sheep Climb",u:"https://playkovo.com/embed/sheep-climb",c:"Arcade",h:320,thumb:""},
+  {t:"3D Plank",u:"https://playkovo.com/embed/3d-plank",c:"Arcade",h:330,thumb:""},
+  {t:"Gravity Flip",u:"https://playkovo.com/embed/gravity-flip",c:"Arcade",h:340,thumb:""},
+  {t:"LongCat",u:"https://playkovo.com/embed/longcat",c:"Arcade",h:350,thumb:""},
+  {t:"BLOK: Cube Jump Adventure",u:"https://playkovo.com/embed/blok-cube-jump-adventure",c:"Arcade",h:10,thumb:""},
+  {t:"Color Fill",u:"https://playkovo.com/embed/color-fill",c:"Puzzle",h:20,thumb:""},
+  {t:"Stack Jump",u:"https://playkovo.com/embed/stack-jump",c:"Arcade",h:30,thumb:""},
+  {t:"Line Zen",u:"https://playkovo.com/embed/line-zen",c:"Puzzle",h:40,thumb:""},
+  {t:"Triple Hop",u:"https://playkovo.com/embed/triple-hop",c:"Arcade",h:50,thumb:""},
+  {t:"MOXstrike",u:"https://playkovo.com/embed/moxstrike",c:"Shooting",h:60,thumb:""}
 ];
 
 let GAMES = BASE.slice();
@@ -245,11 +229,10 @@ function render() {
   const list = GAMES.filter(g => (cat === "All" || g.c === cat) && g.t.toLowerCase().includes(q));
   $("#grid").innerHTML = list.map(g => {
     const i = GAMES.indexOf(g);
+    const bg = `background:linear-gradient(145deg,hsl(${g.h} 28% 18%),hsl(${(g.h+40)%360} 22% 11%))`;
     const img = g.thumb ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">` : "";
     return `<button class="card" data-i="${i}">
-      <div class="thumb" style="background:linear-gradient(145deg,hsl(${g.h} 35% 22%),hsl(${(g.h+50)%360} 30% 12%))">
-        ${g.e}${img}
-      </div>
+      <div class="thumb" style="${bg}">${img}</div>
       <div class="info"><b>${g.t}</b><small>${g.c}</small></div>
     </button>`;
   }).join("") || "<p class='note'>No games found.</p>";
@@ -283,16 +266,6 @@ function go() {
 }
 $("#pgo").onclick = go;
 $("#purl").onkeydown = e => { if (e.key === "Enter") go(); };
-
-(function(){
-  let n = 90 + Math.floor(Math.random()*40);
-  const el = $("#online-count");
-  el.textContent = n;
-  setInterval(() => {
-    n = Math.max(30, Math.min(220, n + Math.floor(Math.random()*5)-2));
-    el.textContent = n;
-  }, 2800);
-})();
 
 render();
 </script>
