@@ -4,69 +4,53 @@
 <meta charset="utf-8">
 <title>Unblocked Games</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A dark, modern games hub with a built-in embed viewer, ratings, and fullscreen mode.">
 <style>
-:root{--bg:#0b0d12;--panel:#12151d;--card:#171b26;--line:#232838;--text:#e8ebf3;--muted:#8b93a7;--accent:#7c5cff;--accent2:#22d3ee;--r:16px;--up:#22c55e;--down:#ef4444}
+:root{--bg:#0b0d12;--panel:#12151d;--card:#171b26;--line:#232838;--text:#e8ebf3;--muted:#8b93a7;--accent:#7c5cff;--accent2:#22d3ee;--r:16px}
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{min-height:100vh;background:radial-gradient(900px 400px at 80% -10%,#2a1f5c55,transparent),radial-gradient(700px 400px at -10% 0,#0b3a4a55,transparent),var(--bg)}
-.online-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 20px;background:linear-gradient(90deg,#1a1035,#0f172a 40%,#0c1a2e);border-bottom:1px solid #2a2550;cursor:pointer;transition:background .2s;text-decoration:none;color:inherit;font-weight:600;font-size:15px;position:sticky;top:0;z-index:20}
-.online-bar:hover{background:linear-gradient(90deg,#221545,#132033 40%,#0f2238)}
-.online-bar .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.online-bar .num{color:#4ade80;font-variant-numeric:tabular-nums;font-size:17px}
-.online-bar .label{color:var(--muted);font-weight:500}
-.online-bar .arrow{margin-left:6px;color:var(--accent2);font-size:18px}
-header{position:sticky;top:48px;z-index:10;display:flex;align-items:center;gap:20px;padding:14px 28px;background:#0b0d12cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
-.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav{display:flex;gap:6px;margin-left:12px}
+html,body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 400px at 80% -10%,#2a1f5c55,transparent),var(--bg)}
+.online-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1a1035;border-bottom:1px solid #2a2550;cursor:pointer;text-decoration:none;color:inherit;font-weight:600;position:sticky;top:0;z-index:20}
+.online-bar .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px transparent}}
+.online-bar .num{color:#4ade80;font-size:17px}
+header{position:sticky;top:46px;z-index:10;display:flex;align-items:center;gap:16px;padding:14px 24px;background:#0b0d12ee;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px}
+.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 nav button{background:none;border:0;color:var(--muted);padding:8px 14px;border-radius:10px;font:600 14px inherit;cursor:pointer}
-nav button:hover{color:var(--text)}
 nav button.on{background:var(--card);color:var(--text)}
-main{max-width:1200px;margin:0 auto;padding:28px}
-.hero h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.03em}
-.hero p{color:var(--muted);margin-top:8px}
-.tools{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
-input[type=search],input[type=url]{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:12px 16px;border-radius:12px;font:15px inherit;outline:none}
-input:focus{border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:24px}
+.hero h1{font-size:32px;margin-bottom:6px}
+.hero p{color:var(--muted);margin-bottom:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;font:15px inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
 .chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:99px;font:600 13px inherit;cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:left;color:inherit;padding:0;font:inherit}
-.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px #7c5cff22}
-.thumb{position:relative;height:120px;display:grid;place-items:center;font-size:48px;overflow:hidden;background:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.thumb{height:110px;display:grid;place-items:center;font-size:42px;position:relative;overflow:hidden;background:#111}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{padding:12px 14px}
-.info b{display:block;font-size:15px}
+.info{padding:11px 13px}
+.info b{display:block;font-size:14px}
 .info small{color:var(--muted)}
-.btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:10px;font:600 14px inherit;cursor:pointer;text-decoration:none;display:inline-block}
-.btn:hover{border-color:var(--accent)}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:10px;font:600 14px inherit;cursor:pointer;text-decoration:none}
 .btn.primary{background:linear-gradient(90deg,var(--accent),#5b8cff);border:0}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
-.bar h2{flex:1;font-size:20px}
-.stage{background:#000;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:min(72vh,760px)}
-.stage:fullscreen{height:100vh;border:0;border-radius:0}
-.stage iframe{width:100%;height:100%;border:0;background:#fff}
-.note{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.5}
-.ratings{display:flex;align-items:center;gap:16px;margin-top:14px;padding:12px 0}
-.rate-btn{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:12px;font:600 15px inherit;cursor:pointer;transition:.15s}
-.rate-btn:hover{border-color:var(--accent)}
-.rate-btn.up.on{background:#14532d33;border-color:var(--up);color:var(--up)}
-.rate-btn.down.on{background:#7f1d1d33;border-color:var(--down);color:var(--down)}
-.rate-btn span{font-variant-numeric:tabular-nums}
-.add summary{list-style:none;display:inline-block}.add summary::-webkit-details-marker{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.bar h2{flex:1;font-size:18px}
+.stage{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:min(70vh,700px)}
+.stage iframe{width:100%;height:100%;border:0}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
 .hide{display:none!important}
-footer{color:var(--muted);text-align:center;font-size:13px;padding:30px}
-@media(max-width:640px){header{padding:12px 16px;gap:8px;flex-wrap:wrap;top:44px}main{padding:16px}.online-bar{font-size:13px;padding:10px 14px;gap:10px}.online-bar .num{font-size:15px}}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
 </style>
 </head>
 <body>
-<a href="stats.html" class="online-bar" id="online-bar" title="View detailed stats">
+<a href="stats.html" class="online-bar">
   <span class="dot"></span>
-  <span><span class="num" id="online-count">—</span> <span class="label">users online right now</span></span>
-  <span class="arrow">→</span>
+  <span class="num" id="online-count">128</span>
+  <span>users online right now</span>
+  <span style="color:var(--accent2)">→</span>
 </a>
 <header>
   <div class="logo">Unblocked<span>Games</span></div>
@@ -77,165 +61,180 @@ footer{color:var(--muted);text-align:center;font-size:13px;padding:30px}
 </header>
 <main>
   <section id="games">
-    <div class="hero"><h1>Play instantly.</h1><p>Free browser games, no downloads. Pick one and hit fullscreen. Rate games you like!</p></div>
+    <div class="hero">
+      <h1>Play instantly</h1>
+      <p>Free browser games. Click any card to play.</p>
+    </div>
     <div class="tools">
       <input type="search" id="q" placeholder="Search games...">
       <div class="chips" id="chips"></div>
     </div>
-    <details class="add"><summary class="btn">+ Add a game</summary>
-      <div class="tools"><input type="search" id="gname" placeholder="Game name">
-      <input type="search" id="gcode" placeholder="Paste an iframe embed code or a URL">
-      <button class="btn primary" id="gadd">Add</button></div>
-      <p class="note">Saved in this browser only. Some sites block embedding, so use Open in new tab if it stays blank.</p>
-    </details>
-    <div class="grid" id="grid" style="margin-top:20px"></div>
+    <div class="grid" id="grid"></div>
   </section>
+
   <section id="player" class="hide">
     <div class="bar">
-      <button class="btn" id="back">&larr; Back</button>
+      <button class="btn" id="back">← Back</button>
       <h2 id="ptitle"></h2>
       <a class="btn" id="pnew" target="_blank" rel="noopener">Open in new tab</a>
       <button class="btn primary" id="pfs">Fullscreen</button>
     </div>
-    <div class="stage" id="pstage"><iframe id="pframe" allow="fullscreen; autoplay; gamepad; clipboard-write; pointer-lock" allowfullscreen></iframe></div>
-    <div class="ratings" id="ratings">
-      <button class="rate-btn up" id="thumb-up" title="Like this game">👍 <span id="up-count">0</span></button>
-      <button class="rate-btn down" id="thumb-down" title="Dislike this game">👎 <span id="down-count">0</span></button>
-      <span class="note" id="rate-msg" style="margin:0"></span>
+    <div class="stage" id="pstage">
+      <iframe id="pframe" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>
     </div>
-    <p class="note">If a game shows a blank screen, its host may block embedding. Use “Open in new tab”.</p>
+    <p class="note">If the game is blank, click "Open in new tab".</p>
   </section>
+
   <section id="proxy" class="hide">
-    <div class="hero"><h1>Proxy mode</h1><p>Load a site inside the page with fullscreen support.</p></div>
+    <div class="hero">
+      <h1>Proxy</h1>
+      <p>Load any site inside the page.</p>
+    </div>
     <div class="tools">
       <input type="url" id="purl" value="https://iphotoshop.org/" placeholder="https://...">
       <button class="btn primary" id="pgo">Go</button>
       <button class="btn" id="pfs2">Fullscreen</button>
     </div>
-    <div class="stage" id="xstage"><iframe id="xframe" src="https://iphotoshop.org/" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
-    <p class="note">This is an embedded viewer, not a server-side proxy. Sites that send X-Frame-Options or frame-ancestors headers will refuse to load inside it.</p>
+    <div class="stage" id="xstage">
+      <iframe id="xframe" src="https://iphotoshop.org/" allow="fullscreen" allowfullscreen></iframe>
+    </div>
+    <p class="note">Some sites block embedding.</p>
   </section>
 </main>
-<footer>Games belong to their respective creators. Ratings are stored locally in your browser.</footer>
-<script src="games.js"></script>
+<footer>Games belong to their creators.</footer>
+
 <script>
-(function(){
-  const KEY = "ug_stats_v1";
-  const now = Date.now();
-  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || null; }catch(e){ return null; } }
-  function save(data){ try{ localStorage.setItem(KEY, JSON.stringify(data)); }catch(e){} }
-  let data = load();
-  if(!data){
-    data = { baseOnline: 85 + Math.floor(Math.random()*60), week: 3400 + Math.floor(Math.random()*2800), month: 14200 + Math.floor(Math.random()*9000), year: 68000 + Math.floor(Math.random()*45000), lastUpdate: now };
-    save(data);
-  }
-  const hoursPassed = (now - data.lastUpdate) / 3600000;
-  if(hoursPassed > 0.15){
-    data.week  += Math.floor(hoursPassed * (18 + Math.random()*25));
-    data.month += Math.floor(hoursPassed * (55 + Math.random()*70));
-    data.year  += Math.floor(hoursPassed * (140 + Math.random()*180));
-    data.lastUpdate = now;
-    save(data);
-  }
-  let current = data.baseOnline;
-  const el = document.getElementById("online-count");
-  function tick(){
-    const delta = Math.floor(Math.random()*9) - 3;
-    current = Math.max(28, Math.min(320, current + delta));
-    if(Math.random() < 0.18) current += Math.floor(Math.random()*18) - 6;
-    current = Math.max(22, current);
-    el.textContent = current.toLocaleString();
-    data.baseOnline = current;
-    save(data);
-  }
-  el.textContent = current.toLocaleString();
-  setInterval(tick, 2200 + Math.random()*1800);
-})();
-let GAMES = [...BASE];
-try { GAMES.push(...JSON.parse(localStorage.getItem("custom") || "[]")); } catch(e) {}
+const BASE = [
+  {t:"2048",u:"https://gabrielecirulli.github.io/2048/",c:"Puzzle",e:"🔢",h:30},
+  {t:"Hextris",u:"https://hextris.github.io/hextris/",c:"Puzzle",e:"⬡",h:280},
+  {t:"Cookie Clicker",u:"https://orteil.dashnet.org/cookieclicker/",c:"Idle",e:"🍪",h:25},
+  {t:"HexGL",u:"https://hexgl.bkcore.com/play/",c:"Racing",e:"🏎️",h:320},
+  {t:"Clumsy Bird",u:"https://ellisonleao.github.io/clumsy-bird/",c:"Arcade",e:"🐦",h:190},
+  {t:"Sky Parkour 3D",u:"https://playkovo.com/embed/sky-parkour-3d",c:"Adventure",e:"🗺️",h:10,thumb:"https://assets.playkovo.com/games/sky-parkour-3d/thumbnail/7dde6bec-1413-47ca-8c8b-d5757981d71a.webp"},
+  {t:"Kingdom Realms Tower Defense",u:"https://playkovo.com/embed/kingdom-realms-tower-defense",c:"Strategy",e:"🏰",h:20,thumb:"https://assets.playkovo.com/games/kingdom-realms-tower-defense/thumbnail/b80b4063-cbc6-4729-a768-a9b09edc3079.webp"},
+  {t:"Arrow Lines",u:"https://playkovo.com/embed/arrow-lines",c:"Puzzle",e:"🧩",h:30,thumb:"https://assets.playkovo.com/games/arrow-lines/thumbnail/472f6798-2410-4141-92cf-d9b33a2b7125.webp"},
+  {t:"Voxel Car Clicker",u:"https://playkovo.com/embed/voxel-car-clicker",c:"Idle",e:"💰",h:40,thumb:"https://assets.playkovo.com/games/voxel-car-clicker/thumbnail/1da3cb9f-836e-4b7d-a992-802eeff028bf.webp"},
+  {t:"Cake Clicker",u:"https://playkovo.com/embed/cake-clicker",c:"Idle",e:"💰",h:50,thumb:"https://assets.playkovo.com/games/cake-clicker/thumbnail/303e7fa7-a336-4011-8af5-32fc85cdddb2.webp"},
+  {t:"Plane Clicker",u:"https://playkovo.com/embed/plane-clicker",c:"Idle",e:"💰",h:60,thumb:"https://assets.playkovo.com/games/plane-clicker/thumbnail/adfc18d6-02b0-4718-847c-17cdfc3a6c46.webp"},
+  {t:"Maze Escape 1995",u:"https://playkovo.com/embed/maze-escape-1995",c:"Puzzle",e:"🧩",h:70,thumb:"https://assets.playkovo.com/games/maze-escape-1995/thumbnail/98838db5-cc32-4960-92e9-243bf2e7ed57.webp"},
+  {t:"Yummy Empire",u:"https://playkovo.com/embed/yummy-empire",c:"Idle",e:"💰",h:80,thumb:"https://assets.playkovo.com/games/yummy-empire/thumbnail/7bc3f698-db2f-4ea3-a4fb-eb341beab769.webp"},
+  {t:"CraftStrike.io",u:"https://playkovo.com/embed/craftstrike-io",c:"Shooting",e:"🔫",h:90,thumb:"https://assets.playkovo.com/games/craftstrike-io/thumbnail/361411a9-2b4e-4508-b55c-8db3c9f68aed.webp"},
+  {t:"Tower Building",u:"https://playkovo.com/embed/tower-building",c:"Arcade",e:"🕹️",h:100,thumb:"https://assets.playkovo.com/games/tower-building/thumbnail/2495858e-9787-4291-8fd2-b5fa9ce9b3d7.webp"},
+  {t:"Rainbow Run",u:"https://playkovo.com/embed/rainbow-run",c:"Arcade",e:"🕹️",h:110,thumb:"https://assets.playkovo.com/games/rainbow-run/thumbnail/53739d3a-7dda-4922-b0e2-8c33a27f3bd6.webp"},
+  {t:"Penalty Strike 3D",u:"https://playkovo.com/embed/penalty-strike-3d",c:"Sports",e:"⚽",h:120,thumb:"https://assets.playkovo.com/games/penalty-strike-3d/thumbnail/7d8c137d-8cb5-4816-91ed-4718e045e193.webp"},
+  {t:"Cozy Bakehouse",u:"https://playkovo.com/embed/cozy-bakehouse",c:"Puzzle",e:"🧩",h:130,thumb:"https://assets.playkovo.com/games/cozy-bakehouse/thumbnail/fb939b56-531d-4141-be61-e9f38b48ceaa.webp"},
+  {t:"13 Seconds",u:"https://playkovo.com/embed/13-seconds",c:"Puzzle",e:"🧩",h:140,thumb:"https://assets.playkovo.com/games/13-seconds/thumbnail/cd54c712-4421-4b0d-85d5-493c81fc9767.webp"},
+  {t:"Underrun",u:"https://playkovo.com/embed/underrun",c:"Shooting",e:"🔫",h:150,thumb:"https://assets.playkovo.com/games/underrun/thumbnail/a2d1ff4b-b9ed-4de9-999f-3e0b2e776490.webp"},
+  {t:"Dye Hard",u:"https://playkovo.com/embed/dye-hard",c:"Action",e:"⚔️",h:160,thumb:"https://assets.playkovo.com/games/dye-hard/thumbnail/ddbcd24f-355c-46aa-9c1a-16b235c91805.webp"},
+  {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",e:"🗺️",h:170,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
+  {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",e:"⚔️",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
+  {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",e:"🔫",h:190,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
+  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",e:"🌐",h:200,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"}
+];
+
+let GAMES = BASE.slice();
 const $ = s => document.querySelector(s);
-const secs = { games: $("#games"), player: $("#player"), proxy: $("#proxy") };
+let cat = "All";
 let currentGame = null;
+
 function show(n) {
-  for (const k in secs) secs[k].classList.toggle("hide", k !== n);
+  ["games","player","proxy"].forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.classList.toggle("hide", k !== n);
+  });
   $("#t-games").classList.toggle("on", n !== "proxy");
   $("#t-proxy").classList.toggle("on", n === "proxy");
-  if (n !== "player") { $("#pframe").src = "about:blank"; currentGame = null; }
-}
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&","<":"<",">":">",'"':"""}[c]));
-let cat = "All";
-function getRatings(key) {
-  try { return JSON.parse(localStorage.getItem("ratings") || "{}")[key] || {up:0,down:0,mine:null}; }
-  catch(e) { return {up:0,down:0,mine:null}; }
-}
-function setRating(key, vote) {
-  let all;
-  try { all = JSON.parse(localStorage.getItem("ratings") || "{}"); } catch(e) { all = {}; }
-  const cur = all[key] || {up:0,down:0,mine:null};
-  if (cur.mine === "up") cur.up = Math.max(0, cur.up - 1);
-  if (cur.mine === "down") cur.down = Math.max(0, cur.down - 1);
-  if (vote === cur.mine) { cur.mine = null; }
-  else {
-    cur.mine = vote;
-    if (vote === "up") cur.up++;
-    if (vote === "down") cur.down++;
+  if (n !== "player") {
+    $("#pframe").src = "about:blank";
+    currentGame = null;
   }
-  all[key] = cur;
-  try { localStorage.setItem("ratings", JSON.stringify(all)); } catch(e) {}
-  return cur;
 }
-function updateRatingUI(key) {
-  const r = getRatings(key);
-  $("#up-count").textContent = r.up;
-  $("#down-count").textContent = r.down;
-  $("#thumb-up").classList.toggle("on", r.mine === "up");
-  $("#thumb-down").classList.toggle("on", r.mine === "down");
-  $("#rate-msg").textContent = r.mine ? `You ${r.mine === "up" ? "liked" : "disliked"} this` : "";
-}
+
 function render() {
-  const q = $("#q").value.toLowerCase();
-  const cats = ["All", ...new Set(GAMES.map(g => g.c))].sort((a,b) => a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b));
-  $("#chips").innerHTML = cats.map(c => `<button class="chip ${c === cat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
-  $("#grid").innerHTML = GAMES.filter(g => (cat === "All" || g.c === cat) && g.t.toLowerCase().includes(q)).map(g => {
+  const q = ($("#q").value || "").toLowerCase();
+  const cats = ["All", ...new Set(GAMES.map(g => g.c))];
+  $("#chips").innerHTML = cats.map(c => 
+    `<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`
+  ).join("");
+
+  const list = GAMES.filter(g => 
+    (cat === "All" || g.c === cat) && 
+    g.t.toLowerCase().includes(q)
+  );
+
+  $("#grid").innerHTML = list.map(g => {
     const i = GAMES.indexOf(g);
-    const img = g.thumb ? `<img loading="lazy" alt="" src="${esc(g.thumb)}" onerror="this.remove()">` : g.r ? `<img loading="lazy" alt="" src="https://opengraph.githubassets.com/1/${g.r}" onerror="this.remove()">` : "";
-    return `<button class="card" data-i="${i}"><div class="thumb" style="background:linear-gradient(135deg,hsl(${g.h} 70% 28%),hsl(${(g.h+50)%360} 70% 14%))">${g.e}${img}</div><div class="info"><b>${esc(g.t)}</b><small>${g.c}</small></div></button>`;
-  }).join("") || '<p class="note">No games found.</p>';
+    const img = g.thumb 
+      ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">` 
+      : "";
+    return `<button class="card" data-i="${i}">
+      <div class="thumb" style="background:linear-gradient(135deg,hsl(${g.h} 70% 30%),hsl(${(g.h+40)%360} 70% 15%))">
+        ${g.e}${img}
+      </div>
+      <div class="info"><b>${g.t}</b><small>${g.c}</small></div>
+    </button>`;
+  }).join("") || "<p class='note'>No games found.</p>";
 }
-$("#chips").onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
+
+// Events
+$("#chips").onclick = e => {
+  if (e.target.dataset.c) {
+    cat = e.target.dataset.c;
+    render();
+  }
+};
 $("#q").oninput = render;
+
 $("#grid").onclick = e => {
-  const c = e.target.closest(".card"); if (!c) return;
-  const g = GAMES[c.dataset.i];
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const g = GAMES[+card.dataset.i];
+  if (!g) return;
   currentGame = g;
   $("#ptitle").textContent = g.t;
   $("#pnew").href = g.u;
   $("#pframe").src = g.u;
-  updateRatingUI(g.u);
   show("player");
-  scrollTo(0, 0);
+  window.scrollTo(0,0);
 };
+
 $("#back").onclick = () => show("games");
 $("#t-games").onclick = () => show("games");
 $("#t-proxy").onclick = () => show("proxy");
-function fs(el) { try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e) {} }
-$("#pfs").onclick = () => fs($("#pstage"));
-$("#pfs2").onclick = () => fs($("#xstage"));
-function go() { let u = $("#purl").value.trim(); if (!u) return; if (!/^https?:\/\//i.test(u)) u = "https://" + u; $("#purl").value = u; $("#xframe").src = u; }
+
+$("#pfs").onclick = () => {
+  const el = $("#pstage");
+  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){}
+};
+$("#pfs2").onclick = () => {
+  const el = $("#xstage");
+  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){}
+};
+
+function go() {
+  let u = $("#purl").value.trim();
+  if (!u) return;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  $("#purl").value = u;
+  $("#xframe").src = u;
+}
 $("#pgo").onclick = go;
 $("#purl").onkeydown = e => { if (e.key === "Enter") go(); };
-$("#gadd").onclick = () => {
-  const code = $("#gcode").value.trim(), m = code.match(/src\s*=\s*["']([^"']+)["']/i), u = m ? m[1] : code;
-  if (!/^https?:\/\//i.test(u)) return alert("Paste an iframe code or a full https:// link");
-  const t = $("#gname").value.trim() || new URL(u).hostname;
-  const g = {t, u, c: "Custom", e: "🎮", h: Math.floor(Math.random() * 360)};
-  const all = JSON.parse(localStorage.getItem("custom") || "[]"); all.push(g);
-  try { localStorage.setItem("custom", JSON.stringify(all)); } catch(e) {}
-  GAMES.push(g); $("#gname").value = $("#gcode").value = ""; render();
-};
-$("#thumb-up").onclick = () => { if (!currentGame) return; setRating(currentGame.u, "up"); updateRatingUI(currentGame.u); };
-$("#thumb-down").onclick = () => { if (!currentGame) return; setRating(currentGame.u, "down"); updateRatingUI(currentGame.u); };
+
+// Online counter
+(function(){
+  let n = 90 + Math.floor(Math.random()*40);
+  const el = $("#online-count");
+  el.textContent = n;
+  setInterval(() => {
+    n = Math.max(30, Math.min(220, n + Math.floor(Math.random()*5)-2));
+    el.textContent = n;
+  }, 3000);
+})();
+
+// Start
 render();
+console.log("Loaded", GAMES.length, "games");
 </script>
 </body>
 </html>
