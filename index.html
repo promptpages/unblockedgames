@@ -4,54 +4,247 @@
 <meta charset="utf-8">
 <title>Unblocked Games</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free unblocked browser games">
 <style>
-:root{--bg:#0b0d12;--panel:#12151d;--card:#171b26;--line:#232838;--text:#e8ebf3;--muted:#8b93a7;--accent:#7c5cff;--accent2:#22d3ee;--r:16px}
-*{box-sizing:border-box;margin:0}
-html,body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif}
-body{min-height:100vh;background:radial-gradient(900px 400px at 80% -10%,#2a1f5c55,transparent),var(--bg)}
-.online-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;background:#1a1035;border-bottom:1px solid #2a2550;cursor:pointer;text-decoration:none;color:inherit;font-weight:600;position:sticky;top:0;z-index:20}
-.online-bar .dot{width:10px;height:10px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 10px transparent}}
-.online-bar .num{color:#4ade80;font-size:17px}
-header{position:sticky;top:46px;z-index:10;display:flex;align-items:center;gap:16px;padding:14px 24px;background:#0b0d12ee;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:20px}
-.logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-nav button{background:none;border:0;color:var(--muted);padding:8px 14px;border-radius:10px;font:600 14px inherit;cursor:pointer}
-nav button.on{background:var(--card);color:var(--text)}
-main{max-width:1100px;margin:0 auto;padding:24px}
-.hero h1{font-size:32px;margin-bottom:6px}
-.hero p{color:var(--muted);margin-bottom:20px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-input{flex:1;min-width:200px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;font:15px inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
-.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:99px;font:600 13px inherit;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit;transition:.15s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.thumb{height:110px;display:grid;place-items:center;font-size:42px;position:relative;overflow:hidden;background:#111}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.info{padding:11px 13px}
-.info b{display:block;font-size:14px}
-.info small{color:var(--muted)}
-.btn{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:10px;font:600 14px inherit;cursor:pointer;text-decoration:none}
-.btn.primary{background:linear-gradient(90deg,var(--accent),#5b8cff);border:0}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
-.bar h2{flex:1;font-size:18px}
-.stage{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;height:min(70vh,700px)}
-.stage iframe{width:100%;height:100%;border:0}
-.note{color:var(--muted);font-size:13px;margin-top:10px}
-.hide{display:none!important}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
+  :root {
+    --bg: #0f1115;
+    --surface: #181b22;
+    --surface2: #1e222c;
+    --border: #2a2f3a;
+    --text: #eef0f4;
+    --muted: #8b929e;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --green: #22c55e;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.45;
+  }
+  body { min-height: 100vh; }
+
+  .online-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .online-bar:hover { background: var(--surface2); }
+  .online-bar .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
+  }
+  .online-bar .num {
+    color: var(--green);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  header {
+    position: sticky;
+    top: 41px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 28px;
+    background: rgba(15,17,21,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 4px; }
+  nav button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 8px;
+    font: 500 14px inherit;
+    cursor: pointer;
+  }
+  nav button:hover { color: var(--text); background: var(--surface); }
+  nav button.on {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  main { max-width: 1140px; margin: 0 auto; padding: 32px 24px 60px; }
+
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .hero p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  input[type="search"], input[type="url"] {
+    flex: 1;
+    min-width: 220px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 9px;
+    font: 14px inherit;
+    outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: 100%;
+  }
+  .chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font: 500 13px inherit;
+    cursor: pointer;
+  }
+  .chip:hover { border-color: #3f4654; color: var(--text); }
+  .chip.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    padding: 0;
+    font: inherit;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover {
+    border-color: #3f4654;
+    transform: translateY(-2px);
+  }
+  .thumb {
+    height: 112px;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    position: relative;
+    overflow: hidden;
+    background: #14171e;
+  }
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .info { padding: 11px 13px 13px; }
+  .info b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .info small { color: var(--muted); font-size: 12px; }
+
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font: 500 13px inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn:hover { border-color: #3f4654; }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.primary:hover { background: var(--accent-hover); }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .bar h2 { flex: 1; font-size: 18px; font-weight: 600; }
+
+  .stage {
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    height: min(72vh, 740px);
+  }
+  .stage:fullscreen { height: 100vh; border: 0; border-radius: 0; }
+  .stage iframe { width: 100%; height: 100%; border: 0; }
+
+  .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
+  .hide { display: none !important; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 32px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; gap: 12px; }
+    main { padding: 20px 16px 40px; }
+    .online-bar { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
 <a href="stats.html" class="online-bar">
   <span class="dot"></span>
-  <span class="num" id="online-count">128</span>
-  <span>users online right now</span>
-  <span style="color:var(--accent2)">→</span>
+  <span><span class="num" id="online-count">—</span> online</span>
 </a>
+
 <header>
   <div class="logo">Unblocked<span>Games</span></div>
   <nav>
@@ -59,11 +252,12 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
     <button id="t-proxy">Proxy</button>
   </nav>
 </header>
+
 <main>
   <section id="games">
     <div class="hero">
-      <h1>Play instantly</h1>
-      <p>Free browser games. Click any card to play.</p>
+      <h1>Games</h1>
+      <p>Click any game to play instantly. No downloads.</p>
     </div>
     <div class="tools">
       <input type="search" id="q" placeholder="Search games...">
@@ -76,19 +270,19 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
     <div class="bar">
       <button class="btn" id="back">← Back</button>
       <h2 id="ptitle"></h2>
-      <a class="btn" id="pnew" target="_blank" rel="noopener">Open in new tab</a>
+      <a class="btn" id="pnew" target="_blank" rel="noopener">Open tab</a>
       <button class="btn primary" id="pfs">Fullscreen</button>
     </div>
     <div class="stage" id="pstage">
       <iframe id="pframe" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>
     </div>
-    <p class="note">If the game is blank, click "Open in new tab".</p>
+    <p class="note">If the game stays blank, use “Open tab”.</p>
   </section>
 
   <section id="proxy" class="hide">
     <div class="hero">
       <h1>Proxy</h1>
-      <p>Load any site inside the page.</p>
+      <p>Load a site inside the page.</p>
     </div>
     <div class="tools">
       <input type="url" id="purl" value="https://iphotoshop.org/" placeholder="https://...">
@@ -98,10 +292,11 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
     <div class="stage" id="xstage">
       <iframe id="xframe" src="https://iphotoshop.org/" allow="fullscreen" allowfullscreen></iframe>
     </div>
-    <p class="note">Some sites block embedding.</p>
+    <p class="note">Some sites block being embedded.</p>
   </section>
 </main>
-<footer>Games belong to their creators.</footer>
+
+<footer>Games belong to their respective creators.</footer>
 
 <script>
 const BASE = [
@@ -111,7 +306,7 @@ const BASE = [
   {t:"HexGL",u:"https://hexgl.bkcore.com/play/",c:"Racing",e:"🏎️",h:320},
   {t:"Clumsy Bird",u:"https://ellisonleao.github.io/clumsy-bird/",c:"Arcade",e:"🐦",h:190},
   {t:"Sky Parkour 3D",u:"https://playkovo.com/embed/sky-parkour-3d",c:"Adventure",e:"🗺️",h:10,thumb:"https://assets.playkovo.com/games/sky-parkour-3d/thumbnail/7dde6bec-1413-47ca-8c8b-d5757981d71a.webp"},
-  {t:"Kingdom Realms Tower Defense",u:"https://playkovo.com/embed/kingdom-realms-tower-defense",c:"Strategy",e:"🏰",h:20,thumb:"https://assets.playkovo.com/games/kingdom-realms-tower-defense/thumbnail/b80b4063-cbc6-4729-a768-a9b09edc3079.webp"},
+  {t:"Kingdom Realms: Tower Defense",u:"https://playkovo.com/embed/kingdom-realms-tower-defense",c:"Strategy",e:"🏰",h:20,thumb:"https://assets.playkovo.com/games/kingdom-realms-tower-defense/thumbnail/b80b4063-cbc6-4729-a768-a9b09edc3079.webp"},
   {t:"Arrow Lines",u:"https://playkovo.com/embed/arrow-lines",c:"Puzzle",e:"🧩",h:30,thumb:"https://assets.playkovo.com/games/arrow-lines/thumbnail/472f6798-2410-4141-92cf-d9b33a2b7125.webp"},
   {t:"Voxel Car Clicker",u:"https://playkovo.com/embed/voxel-car-clicker",c:"Idle",e:"💰",h:40,thumb:"https://assets.playkovo.com/games/voxel-car-clicker/thumbnail/1da3cb9f-836e-4b7d-a992-802eeff028bf.webp"},
   {t:"Cake Clicker",u:"https://playkovo.com/embed/cake-clicker",c:"Idle",e:"💰",h:50,thumb:"https://assets.playkovo.com/games/cake-clicker/thumbnail/303e7fa7-a336-4011-8af5-32fc85cdddb2.webp"},
@@ -152,23 +347,23 @@ function show(n) {
 
 function render() {
   const q = ($("#q").value || "").toLowerCase();
-  const cats = ["All", ...new Set(GAMES.map(g => g.c))];
-  $("#chips").innerHTML = cats.map(c => 
+  const cats = ["All", ...new Set(GAMES.map(g => g.c))].sort((a,b) => a === "All" ? -1 : b === "All" ? 1 : a.localeCompare(b));
+  $("#chips").innerHTML = cats.map(c =>
     `<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`
   ).join("");
 
-  const list = GAMES.filter(g => 
-    (cat === "All" || g.c === cat) && 
+  const list = GAMES.filter(g =>
+    (cat === "All" || g.c === cat) &&
     g.t.toLowerCase().includes(q)
   );
 
   $("#grid").innerHTML = list.map(g => {
     const i = GAMES.indexOf(g);
-    const img = g.thumb 
-      ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">` 
+    const img = g.thumb
+      ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">`
       : "";
     return `<button class="card" data-i="${i}">
-      <div class="thumb" style="background:linear-gradient(135deg,hsl(${g.h} 70% 30%),hsl(${(g.h+40)%360} 70% 15%))">
+      <div class="thumb" style="background:linear-gradient(145deg,hsl(${g.h} 35% 22%),hsl(${(g.h+50)%360} 30% 12%))">
         ${g.e}${img}
       </div>
       <div class="info"><b>${g.t}</b><small>${g.c}</small></div>
@@ -176,12 +371,8 @@ function render() {
   }).join("") || "<p class='note'>No games found.</p>";
 }
 
-// Events
 $("#chips").onclick = e => {
-  if (e.target.dataset.c) {
-    cat = e.target.dataset.c;
-    render();
-  }
+  if (e.target.dataset.c) { cat = e.target.dataset.c; render(); }
 };
 $("#q").oninput = render;
 
@@ -221,20 +412,17 @@ function go() {
 $("#pgo").onclick = go;
 $("#purl").onkeydown = e => { if (e.key === "Enter") go(); };
 
-// Online counter
 (function(){
-  let n = 90 + Math.floor(Math.random()*40);
+  let n = 85 + Math.floor(Math.random()*50);
   const el = $("#online-count");
   el.textContent = n;
   setInterval(() => {
-    n = Math.max(30, Math.min(220, n + Math.floor(Math.random()*5)-2));
+    n = Math.max(28, Math.min(240, n + Math.floor(Math.random()*5) - 2));
     el.textContent = n;
-  }, 3000);
+  }, 2800);
 })();
 
-// Start
 render();
-console.log("Loaded", GAMES.length, "games");
 </script>
 </body>
 </html>
