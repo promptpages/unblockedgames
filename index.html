@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Chungis Gaming</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free unblocked browser games">
+<meta name="description" content="Chungis Gaming - Free unblocked browser games">
 <style>
   :root {
     --bg: #0f1115;
@@ -18,7 +18,6 @@
     --green: #22c55e;
     --radius: 12px;
   }
-
   * { box-sizing: border-box; margin: 0; }
   html, body {
     background: var(--bg);
@@ -27,229 +26,87 @@
     line-height: 1.45;
   }
   body { min-height: 100vh; }
-
   .online-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 10px 16px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
-    text-decoration: none;
-    position: sticky;
-    top: 0;
-    z-index: 30;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+    font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
+    position: sticky; top: 0; z-index: 30;
   }
   .online-bar:hover { background: var(--surface2); }
   .online-bar .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--green);
+    width: 8px; height: 8px; border-radius: 50%; background: var(--green);
     box-shadow: 0 0 0 3px rgba(34,197,94,0.2);
   }
-  .online-bar .num {
-    color: var(--green);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
+  .online-bar .num { color: var(--green); font-weight: 700; font-variant-numeric: tabular-nums; }
   header {
-    position: sticky;
-    top: 41px;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    padding: 14px 28px;
-    background: rgba(15,17,21,0.92);
-    backdrop-filter: blur(12px);
+    position: sticky; top: 41px; z-index: 20; display: flex; align-items: center; gap: 24px;
+    padding: 14px 28px; background: rgba(15,17,21,0.92); backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
   }
-  .logo {
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: -0.03em;
-    color: var(--text);
-  }
+  .logo { font-weight: 700; font-size: 18px; letter-spacing: -0.03em; color: var(--text); }
   .logo span { color: var(--accent); }
   nav { display: flex; gap: 4px; }
   nav button {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 7px 14px;
-    border-radius: 8px;
-    font: 500 14px inherit;
-    cursor: pointer;
+    background: transparent; border: none; color: var(--muted); padding: 7px 14px;
+    border-radius: 8px; font: 500 14px inherit; cursor: pointer;
   }
   nav button:hover { color: var(--text); background: var(--surface); }
-  nav button.on {
-    background: var(--surface2);
-    color: var(--text);
-  }
-
+  nav button.on { background: var(--surface2); color: var(--text); }
   .discord-btn {
-    margin-left: auto;
-    background: #5865F2;
-    color: #fff !important;
-    border: none;
-    padding: 7px 14px;
-    border-radius: 8px;
-    font: 600 13px inherit;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s;
+    margin-left: auto; background: #5865F2; color: #fff !important; border: none;
+    padding: 7px 14px; border-radius: 8px; font: 600 13px inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px; transition: background 0.15s;
   }
-  .discord-btn:hover {
-    background: #4752c4;
-  }
-
+  .discord-btn:hover { background: #4752c4; }
   main { max-width: 1140px; margin: 0 auto; padding: 32px 24px 60px; }
-
-  .hero h1 {
-    font-size: clamp(26px, 4vw, 36px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    margin-bottom: 6px;
-  }
+  .hero h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 6px; }
   .hero p { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
-
-  .tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
   input[type="search"], input[type="url"] {
-    flex: 1;
-    min-width: 220px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 11px 14px;
-    border-radius: 9px;
-    font: 14px inherit;
-    outline: none;
+    flex: 1; min-width: 220px; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 11px 14px; border-radius: 9px; font: 14px inherit; outline: none;
   }
   input:focus { border-color: var(--accent); }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    width: 100%;
-  }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; width: 100%; }
   .chip {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 5px 13px;
-    border-radius: 999px;
-    font: 500 13px inherit;
-    cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 5px 13px; border-radius: 999px; font: 500 13px inherit; cursor: pointer;
   }
   .chip:hover { border-color: #3f4654; color: var(--text); }
-  .chip.on {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 14px;
-  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    cursor: pointer;
-    text-align: left;
-    color: inherit;
-    padding: 0;
-    font: inherit;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer; text-align: left; color: inherit; padding: 0; font: inherit;
     transition: border-color 0.15s, transform 0.15s;
   }
-  .card:hover {
-    border-color: #3f4654;
-    transform: translateY(-2px);
-  }
+  .card:hover { border-color: #3f4654; transform: translateY(-2px); }
   .thumb {
-    height: 112px;
-    display: grid;
-    place-items: center;
-    font-size: 40px;
-    position: relative;
-    overflow: hidden;
-    background: #14171e;
+    height: 112px; display: grid; place-items: center; font-size: 40px;
+    position: relative; overflow: hidden; background: #14171e;
   }
-  .thumb img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .info { padding: 11px 13px 13px; }
   .info b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
   .info small { color: var(--muted); font-size: 12px; }
-
   .btn {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font: 500 13px inherit;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 14px; border-radius: 8px; font: 500 13px inherit; cursor: pointer; text-decoration: none; display: inline-block;
   }
   .btn:hover { border-color: #3f4654; }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.primary:hover { background: var(--accent-hover); }
-
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
   .bar h2 { flex: 1; font-size: 18px; font-weight: 600; }
-
   .stage {
-    background: #000;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    height: min(72vh, 740px);
+    background: #000; border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; height: min(72vh, 740px);
   }
   .stage:fullscreen { height: 100vh; border: 0; border-radius: 0; }
   .stage iframe { width: 100%; height: 100%; border: 0; }
-
   .note { color: var(--muted); font-size: 13px; margin-top: 12px; }
   .hide { display: none !important; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    padding: 32px 16px;
-    border-top: 1px solid var(--border);
-  }
-
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 32px 16px; border-top: 1px solid var(--border); }
   @media (max-width: 640px) {
     header { padding: 12px 16px; gap: 12px; }
     main { padding: 20px 16px 40px; }
@@ -347,7 +204,18 @@ const BASE = [
   {t:"Sky Isles",u:"https://playkovo.com/embed/sky-isles",c:"Adventure",e:"🗺️",h:170,thumb:"https://assets.playkovo.com/games/sky-isles/thumbnail/4add0f74-5b4e-40c8-b414-e4e5be685104.webp"},
   {t:"Q1K3",u:"https://playkovo.com/embed/q1k3",c:"Action",e:"⚔️",h:180,thumb:"https://assets.playkovo.com/games/q1k3/thumbnail/8d7b104d-1047-482b-aac0-f1432c15e8f5.webp"},
   {t:"Radius Raid",u:"https://playkovo.com/embed/radius-raid",c:"Shooting",e:"🔫",h:190,thumb:"https://assets.playkovo.com/games/radius-raid/thumbnail/d54995aa-3bd7-477a-92a9-d00bfd8852cf.webp"},
-  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",e:"🌐",h:200,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"}
+  {t:"Expanding Land",u:"https://playkovo.com/embed/expanding-land",c:"Multiplayer",e:"🌐",h:200,thumb:"https://assets.playkovo.com/games/expanding-land/thumbnail/ef8e2699-db0d-408a-b729-3270b8a18b58.webp"},
+  {t:"Coin Clicker: Tap, Hire and Collect",u:"https://playkovo.com/embed/coin-clicker-tap-hire-and-collect",c:"Idle",e:"💰",h:210,thumb:"https://assets.playkovo.com/games/coin-clicker-tap-hire-and-collect/thumbnail/1f19e58d-a049-49f3-900b-f10a787ca0de.webp"},
+  {t:"Dogdoku",u:"https://playkovo.com/embed/dogdoku",c:"Puzzle",e:"🧩",h:220,thumb:"https://assets.playkovo.com/games/dogdoku/thumbnail/placeholder.webp"},
+  {t:"Monkeydoku",u:"https://playkovo.com/embed/monkeydoku",c:"Puzzle",e:"🧩",h:230,thumb:"https://assets.playkovo.com/games/monkeydoku/thumbnail/placeholder.webp"},
+  {t:"Ice Cream Clicker",u:"https://playkovo.com/embed/ice-cream-clicker",c:"Idle",e:"💰",h:240,thumb:"https://assets.playkovo.com/games/ice-cream-clicker/thumbnail/placeholder.webp"},
+  {t:"Merge Blocks 3D",u:"https://playkovo.com/embed/merge-blocks-3d",c:"Arcade",e:"🕹️",h:250,thumb:"https://assets.playkovo.com/games/merge-blocks-3d/thumbnail/placeholder.webp"},
+  {t:"Missing Piece 3D",u:"https://playkovo.com/embed/missing-piece-3d",c:"Puzzle",e:"🧩",h:260,thumb:"https://assets.playkovo.com/games/missing-piece-3d/thumbnail/placeholder.webp"},
+  {t:"Iron Crypt 3D",u:"https://playkovo.com/embed/iron-crypt-3d",c:"Adventure",e:"🗺️",h:270,thumb:"https://assets.playkovo.com/games/iron-crypt-3d/thumbnail/placeholder.webp"},
+  {t:"Trains.io",u:"https://playkovo.com/embed/trains-io",c:"Multiplayer",e:"🌐",h:280,thumb:"https://assets.playkovo.com/games/trains-io/thumbnail/placeholder.webp"},
+  {t:"Space Garden",u:"https://playkovo.com/embed/space-garden",c:"Simulation",e:"🏭",h:290,thumb:"https://assets.playkovo.com/games/space-garden/thumbnail/acd9138a-7d0b-44d6-90ae-171f713ca8c7.webp"},
+  {t:"Desert Nomad",u:"https://playkovo.com/embed/desert-nomad",c:"Arcade",e:"🕹️",h:300,thumb:"https://assets.playkovo.com/games/desert-nomad/thumbnail/placeholder.webp"},
+  {t:"Merge Arena",u:"https://playkovo.com/embed/merge-arena",c:"Action",e:"⚔️",h:310,thumb:"https://assets.playkovo.com/games/merge-arena/thumbnail/204b29d6-153b-453e-94b7-5323562714d8.webp"}
 ];
 
 let GAMES = BASE.slice();
@@ -374,17 +242,10 @@ function render() {
   $("#chips").innerHTML = cats.map(c =>
     `<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`
   ).join("");
-
-  const list = GAMES.filter(g =>
-    (cat === "All" || g.c === cat) &&
-    g.t.toLowerCase().includes(q)
-  );
-
+  const list = GAMES.filter(g => (cat === "All" || g.c === cat) && g.t.toLowerCase().includes(q));
   $("#grid").innerHTML = list.map(g => {
     const i = GAMES.indexOf(g);
-    const img = g.thumb
-      ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">`
-      : "";
+    const img = g.thumb ? `<img loading="lazy" src="${g.thumb}" alt="" onerror="this.remove()">` : "";
     return `<button class="card" data-i="${i}">
       <div class="thumb" style="background:linear-gradient(145deg,hsl(${g.h} 35% 22%),hsl(${(g.h+50)%360} 30% 12%))">
         ${g.e}${img}
@@ -394,11 +255,8 @@ function render() {
   }).join("") || "<p class='note'>No games found.</p>";
 }
 
-$("#chips").onclick = e => {
-  if (e.target.dataset.c) { cat = e.target.dataset.c; render(); }
-};
+$("#chips").onclick = e => { if (e.target.dataset.c) { cat = e.target.dataset.c; render(); } };
 $("#q").oninput = render;
-
 $("#grid").onclick = e => {
   const card = e.target.closest(".card");
   if (!card) return;
@@ -411,20 +269,11 @@ $("#grid").onclick = e => {
   show("player");
   window.scrollTo(0,0);
 };
-
 $("#back").onclick = () => show("games");
 $("#t-games").onclick = () => show("games");
 $("#t-proxy").onclick = () => show("proxy");
-
-$("#pfs").onclick = () => {
-  const el = $("#pstage");
-  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){}
-};
-$("#pfs2").onclick = () => {
-  const el = $("#xstage");
-  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch(e){}
-};
-
+$("#pfs").onclick = () => { try { ($("#pstage").requestFullscreen || $("#pstage").webkitRequestFullscreen).call($("#pstage")); } catch(e){} };
+$("#pfs2").onclick = () => { try { ($("#xstage").requestFullscreen || $("#xstage").webkitRequestFullscreen).call($("#xstage")); } catch(e){} };
 function go() {
   let u = $("#purl").value.trim();
   if (!u) return;
@@ -436,11 +285,11 @@ $("#pgo").onclick = go;
 $("#purl").onkeydown = e => { if (e.key === "Enter") go(); };
 
 (function(){
-  let n = 85 + Math.floor(Math.random()*50);
+  let n = 90 + Math.floor(Math.random()*40);
   const el = $("#online-count");
   el.textContent = n;
   setInterval(() => {
-    n = Math.max(28, Math.min(240, n + Math.floor(Math.random()*5) - 2));
+    n = Math.max(30, Math.min(220, n + Math.floor(Math.random()*5)-2));
     el.textContent = n;
   }, 2800);
 })();
